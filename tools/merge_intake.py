@@ -189,8 +189,14 @@ def hav(a, b):
     return R*2*math.atan2(math.sqrt(x), math.sqrt(1-x))
 
 def read_js_obj(txt, name):
-    s = re.search(r'const %s\s*=\s*(\{.*?\});' % name, txt, re.S).group(1).replace("'", '"')
-    return json.loads(re.sub(r'([{,\s])([A-Za-z_]\w*)\s*:', r'\1"\2":', s))
+    raw = re.search(r'const %s\s*=\s*(\{.*?\});' % name, txt, re.S).group(1)
+    try:
+        # Already valid JSON (double-quoted keys). Converting ' -> " would break
+        # keys like "Betty Brinn Children's Museum" (found 2026-11-22).
+        return json.loads(raw)
+    except ValueError:
+        s = raw.replace("'", '"')
+        return json.loads(re.sub(r'([{,\s])([A-Za-z_]\w*)\s*:', r'\1"\2":', s))
 
 
 def main():

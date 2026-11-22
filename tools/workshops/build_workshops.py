@@ -30,7 +30,16 @@ Make @ Eastgate: Tea-Riffic Thank You Gift - RR|Sewing: Bottle Gift Bag - RO|Rus
 Crafternoon: Fall Themed Mini Cutting Board|Crafternoon: Holiday Wood Block Decoration|Crafting with Cricut: Napkin Rings or Placecards|
 Crafting With Cricut: Garland or Gift Tags|Festive Throw Pillows|Holiday Napkins|Knitting for Beginners|Quality Watercolor Techniques|
 Paint and Steep Tea|Glass Fusion: Lantern Panels (Age 13-Adult)|Water Marbling|Personaliza una Bolsa de Tela|Fall Quill Wreath|Sewing Basics|
-Cricut for Beginners: Sticker Making|Learn to Sew"""
+Cricut for Beginners: Sticker Making|
+Adult Craft: Incredible Giftables|Snowman Door Accent - NR|Jewelry Making Extravaganza|Design a 3D Printed Ornament|Cross Stitch and Concha|
+Secret Alphabet Embroidery|Sewing Basics:  Hooded Scarf|Macramé Ornaments|Paper Craft Happy Hour|Pop Art Pet Portraits|
+Macrame Snowflake Ornament - NR|Create a Beautiful Holiday Centerpiece|Decorating With Royal Icing: Gingerbread Shapes|
+Decorating With Royal Icing: Valentine Shapes|Curled & Crafted Paper Quilling|Step-by-Step Acrylic Painting Workshop|
+Diamond Art: Snowflake|Air Dry Clay: Mini Vase Magnets (Age 13-Adult)|Sublimation Cutting Boards|Cardboard Gingerbread Houses|
+Leather Journal Cover With Pen Holder (Age 13-Adult)|Machine Embroidered Patches|Beaded Spider Suncatcher (Age 13-Adult)|
+Mug Rug Weaving|Sewing 101|Painted Horseshoe Art|Valentine's Day Wall Art|Stamp Carving|Mexican Tin Hearts|Felt Pennants|
+Faux Stained Glass - RR|Handmade Jewelry Making Workshop: Chic Charm Bracelets|Acrylic Texture Painting|Leather Bag Charm|
+Scratch Off Art: Mandalas|Vinyl Cutter Keychains|Welcome-ish Door Hanger - RO|Nature Journal Making|Learn to Sew"""
 picks = {p.strip() for p in PICK.replace('\n', '').split('|')}
 TPICK = {'Learn to Sew Workshop', 'BASE: Create', 'Natural Christmas Wreaths'}
 
@@ -136,6 +145,9 @@ for r in rows:
     for k, v in TRIBE_FIX.items():
         if r['name'].startswith(k):
             r.update(v)
+
+for r in rows:   # fee stated only in the description
+    if r['name'].startswith('Create a Beautiful Holiday Centerpiece'): r['cost'] = '$25 materials fee'
 
 # Libraries within 10 mi on other platforms (librarycalendar.com day feed; North Chicago Tribe API) -- see maker_lc.py
 rows += [r for r in json.load(open(f'{SP}/extra_libs.json')) if 'November Crafts' not in r['name']]

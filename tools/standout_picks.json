@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-11",
+  "generated": "2026-11-22",
   "method": "LLM pass over all unique upcoming titles. 2026-08-05: 1,042 titles. 2026-08-22: re-run over the 1,731 titles unstarred after the 50-source fall sweep, split across 4 reviewers using the taste rubric in CLAUDE.md. 2026-09-11: sweep-session LLM pass over new Sept-Dec 2026 titles from the fall sweep (Grayslake, Fox Lake, Wauconda, Vernon Area, Barrington, Lake Forest, Warren-Newport, Fremont, Cook Memorial, Round Lake Area, Deerfield, Zion-Benton, Ela Area, Waukegan libraries + Gurnee/Lindenhurst/Cuba/Avon township-park feeds), prioritizing picks within ~15 mi of Grayslake per Juliana instruction, without hard-excluding strong farther picks. Continuation pass same day: park districts within 15mi of Grayslake (Waukegan, Grayslake, Vernon Hills, Wauconda PDs), Zion PD, Deerfield PD, Grandwood Park PD, and U of I Extension re-check — 24 new events, standout picks weighted toward the 15mi radius per Juliana instruction.",
   "tiers": {
     "A. Performers & touring shows": [
@@ -420,6 +420,49 @@
       "Bubble Dance Party - Ages 0-5",
       "Let It Slime! - ¡A Hacer Slime!",
       "Mad Science Cooking Lab - Kids Night Out"
+    ],
+    "L. 2026-11-22 sweep (holiday + winter)": [
+      "Magic with Scott Green",
+      "Family Concert: Miss Jamie's Farm",
+      "Winter Reading Concert with Jim Gill",
+      "Samuel Nalangira: Music and Stories of Uganda",
+      "Firefly Family Theatre: Spark's Snowday",
+      "Lake County Symphony Orchestra: Sounds of the Season",
+      "Buffalo Grove Symphonic Band Free Holiday Concert",
+      "The Emperor's New Groove Interactive Drive-In Movie",
+      "Animal Ambassadors Meet & Greet",
+      "Therapy Dogs",
+      "Tails ‘n Tales: Read to a Dog!",
+      "Dino Dance Party",
+      "Wizard Winter Wonderland",
+      "Unbirthday Party",
+      "Winnie the Pooh's 100th Birthday",
+      "Holidays in Bikini Bottom",
+      "Free Photos with the Grinch",
+      "Santa & Mrs. Claus are Coming to the Library!",
+      "Evening Owl Prowl",
+      "Owl Walk",
+      "Bald Eagle Hike",
+      "Quadrantids Meteor Shower viewing",
+      "Winter Solstice Night of Lights",
+      "Winter Night Hike",
+      "First Day Hike",
+      "Winter Solstice Celebration",
+      "Gall on a Winter's Day",
+      "Christmas Parade and Tree Lighting",
+      "Holiday Lights Parade",
+      "Santa at the Sawmill",
+      "Trains & Treats | Saturday December 12",
+      "Trains & Treats | Saturday December 19",
+      "Trains & Treats | Saturday January 9",
+      "Breakfast at Santa's Toy Workshop",
+      "Village of Libertyville Tree Lighting",
+      "Noon Year's Eve Party",
+      "Noon Year’s Eve Party",
+      "The Art of Glassblowing: Live Demonstration",
+      "The Great Gingerbread House Showdown",
+      "Home Depot Kids Workshop — Claw Machine Bank (Round Lake Beach)",
+      "Annual Tree Lighting and Santa Arrival at Hawthorn Row (prefix match)"
     ]
   }
 }
