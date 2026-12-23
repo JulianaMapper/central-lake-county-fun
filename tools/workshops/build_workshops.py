@@ -39,13 +39,29 @@ Diamond Art: Snowflake|Air Dry Clay: Mini Vase Magnets (Age 13-Adult)|Sublimatio
 Leather Journal Cover With Pen Holder (Age 13-Adult)|Machine Embroidered Patches|Beaded Spider Suncatcher (Age 13-Adult)|
 Mug Rug Weaving|Sewing 101|Painted Horseshoe Art|Valentine's Day Wall Art|Stamp Carving|Mexican Tin Hearts|Felt Pennants|
 Faux Stained Glass - RR|Handmade Jewelry Making Workshop: Chic Charm Bracelets|Acrylic Texture Painting|Leather Bag Charm|
-Scratch Off Art: Mandalas|Vinyl Cutter Keychains|Welcome-ish Door Hanger - RO|Nature Journal Making|Learn to Sew"""
+Scratch Off Art: Mandalas|Vinyl Cutter Keychains|Welcome-ish Door Hanger - RO|Nature Journal Making|Learn to Sew|
+Air Dry Clay: Trinket Box (Age 13-Adult)|Intermediate Sewing Machine (Age 13-Adult)|Beaded Botanicals: Create Your Own | At the Branch|
+Crochet for Beginners|Monogrammed Aprons|My Glass Painting Workshop: Exploring South Asian Patterns|Sewn Note Cards|
+Painting in Reverse: Glass Landscape Art | At the Branch|Paint and Steep Tea – Lottery Registration|Upcycled Book Page Wreath Session 1|
+Make @ Eastgate: Embroider a Canvas Book Bag - RR|Make @ Eastgate: Holiday Watercolors - RO|Make @ Eastgate: Tea-Riffic Thank You Gift - RO|
+Tea Crafting Workshop - RO|Custom Valentine's Magnets|Shrinky Dink Wiggle Keychains|Pop-up Printmaking|Wicker Wreath"""
 picks = {p.strip() for p in PICK.replace('\n', '').split('|')}
+# 2026-12-22 picks. A list, not the '|' string, because some titles contain ' | At the Branch'.
+picks |= {
+    'Arts Alive: Freedom Quilt Blocks - RO', 'Arts Alive: Celtic Knotwork Workshop - RO', 'Winter Awkward Art Night - RO', '3D Printed Cake Topper - RO',
+    '3D Printed Key Hook - RO', 'Floral Hello Sign - RR', 'Sewing: Spring Basket - RR', 'Wildflower Pair - RO', 'Make @ Eastgate: String Art Snowflake - RO',
+    'Seed Snails & Plant Pops', 'Paper Craft Terrariums', "St. Patrick's Day Pint Glasses", 'Mosaics Basics', 'Light It Up!',
+    'Matisse-Creative Play with Shapes', 'Painting 3D Prints', 'Custom Jigsaw Puzzle', 'Spring Wreath Workshop', 'Sew a Log Cabin Quilt Square',
+    'Breaking Into Spring: Busted Canvas Art | At the Branch', 'Beaded Botanicals: Create Your Own | At the Branch',
+    'Painting in Reverse: Glass Landscape Art | At the Branch', 'Spring Phone Stands', 'Portrait Drawing', "Watercolor Workshop: Inspired By Georgia O'Keeffe",
+    'Finishing Laser Etched Projects (Age 13-Adult)', 'Crafternoon: Word of the Year Keychain', 'Crafternoon: 3D Paper Heart Wall Art', 'Book Bedazzling',
+    'Upcycled Book Page Wreath Session 2', 'Frosted & Fabulous  |  ¡Cupcakes fabulosos!'}
 TPICK = {'Learn to Sew Workshop', 'BASE: Create', 'Natural Christmas Wreaths'}
 
 def clean(n):
     n = html.unescape(n).strip()
     n = re.sub(r'\s+-\s+(RO|RR|NR)$', '', n)        # Algonquin branch codes
+    n = re.sub(r'^(Upcycled Book Page Wreath) Session \d$', r'\1', n)     # same class offered twice in one day
     n = n.replace('Session 1', '(2 sessions)')
     return re.sub(r'\s+', ' ', n)
 
@@ -115,7 +131,8 @@ rows += [
 ]
 # Antioch PLD (LibCal, not libnet). Registration-open date lives in the title: "… Registration begins Oct 15 at 6PM".
 MON = {m: i for i, m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(), 1)}
-APICK = re.compile(r'Paint N Sip|Sewing Machine 101|Cricut 101|DIY Soap|Mini Planters', re.I)
+APICK = re.compile(r'Paint N Sip|Sewing Machine 10[12]|Cricut (101|201)|DIY Soap|Mini Planters|Crochet 101|Knitting 101|Cross Stitching 101|Nalbinding|'
+                   r'Winter Seed Sowing|Granny Squares|Laser Engraved|Adult and Teen 3D Print|Sourdough|Sublimation T|Crochet Mini Owl|Oil Pastel|Rose Wreath', re.I)
 for e in json.load(open(f'{SP}/antioch_raw.json')):
     if not APICK.search(e['title']) or 'CANCELLED' in e['title'].upper():
         continue
@@ -126,14 +143,16 @@ for e in json.load(open(f'{SP}/antioch_raw.json')):
         opens = f"{m.group(3)}-{MON[m.group(1)[:3]]:02d}-{int(m.group(2)):02d}"
     else:   # already open: the page no longer shows it, fall back to the title
         m = re.search(r'Registration (?:begins|opens) (\w{3}) (\d+)', e['title'], re.I)
-        opens = f"2026-{MON[m.group(1).title()]:02d}-{int(m.group(2)):02d}" if m else ''
+        opens = f"{int(e['startdt'][:4]) - (MON[m.group(1).title()] > int(e['startdt'][5:7]))}-{MON[m.group(1).title()]:02d}-{int(m.group(2)):02d}" if m else ''
+        if m and m.group(1).title() == 'Jul':   # 3D keychain title carries a stale date
+            opens = ''
     seats = e.get('seatsleft_text') or ''
     desc = html.unescape(re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', e['description']))).strip()
     desc = re.sub(r'\s*Please fill out this waiver.*$', '', desc)
     rows.append(dict(date=e['startdt'][:10],
                      time=f"{e['fromTime'].split()[0]} - {e['toTime'].split()[0]}",
                      name=re.sub(r'\s*-?\s*Registration (begins|opens).*$', '', e['title'], flags=re.I).strip(),
-                     org='Antioch PLD', where='The Workshop', cost='Free', reg='Yes', opens=opens,
+                     org='Antioch PLD', where='The Workshop', cost='$5 per person' if '$5 per person' in desc else 'Free', reg='Yes', opens=opens,
                      url=e['url'], desc=desc,
                      left=int(m2.group(1)) if (m2 := re.match(r'(\d+) seats? left', seats)) else None, waitlist=False,
                      card='priority', cardNote='Policy: "All Library programs are open to the public"; for limited programs, Antioch residents may be given priority. The sign-up form asks only name, email and phone (checked 10/29).'))
@@ -219,11 +238,128 @@ rows += [
     h('2026-12-11', '9:00am - 12:30pm', 'Holiday Baking Workshop: Bûche de Noël', 'Elawa Farm', 'Elawa Farm, 1401 Middlefork Dr, Lake Forest', CU, 'https://elawafarm.org/classes-programs', 'Hands-on baking class with Pastry Chef Maggie Logan.'),
     h('2026-12-18', '9:00am - 12:30pm', 'Holiday Baking Workshop: Bûche de Noël', 'Elawa Farm', 'Elawa Farm, 1401 Middlefork Dr, Lake Forest', CU, 'https://elawafarm.org/classes-programs', 'Hands-on baking class with Pastry Chef Maggie Logan.'),
 ]
+
+# ---- Added 2026-12-05 refresh ----------------------------------------------------------------------------------
+# (1) Michaels Gurnee, re-read from michaels.com/events-and-services in Claude-in-Chrome on 2026-12-05 (kids-only events skipped).
+def m(date, time, name, desc, cost='Free'):   # (the Antioch loop above rebinds `m`)
+    return dict(date=date, time=time, name=name, org='Michaels Gurnee', where='Stonebrook Commons, 6635 Grand Ave',
+                cost=cost, reg='No', opens='', url=MICH, desc=desc)
+rows += [
+    m('2026-12-13', '1:00pm - 3:00pm', 'Holiday Junk Journal', 'Basic supplies provided; bring or buy anything you want to add.'),
+    m('2027-01-03', '1:00pm - 3:00pm', 'Braided Yarn Bookmark', 'Drop by anytime during the event; no reservation needed.'),
+    m('2027-01-10', '1:00pm - 3:00pm', 'Analog Bag Keychain', 'Drop by anytime during the event; no reservation needed.'),
+    m('2027-01-17', '1:00pm - 3:00pm', 'Yarn Bow Garland', 'Make a bow garland with your choice of yarn. Drop in anytime; no reservation needed.', 'Free class (you buy the yarn)'),
+    m('2027-01-24', '1:00pm - 3:00pm', 'Yarn-Wrapped Coasters', 'Drop by anytime during the event; no reservation needed. Purchase the wood coaster base to participate.', 'Free class (you buy the coaster base)'),
+]
+# (2) Needlepoint shops, Shopify /products.json re-pulled 2026-12-05.
+def n(date, time, name, org, where, cost, url, desc):
+    return dict(date=date, time=time, name=name, org=org, where=where, cost=cost, reg='Yes', opens='', url=url, desc=desc)
+VSH = 'Velvet Stitch House (Evanston, ~45 min)'
+_vd = 'First needlepoint piece from threading the needle on. Beginner canvas, thread and needle included.'
+rows += [
+    n('2027-01-05', '6:00pm - 8:00pm', 'Beginner Needlepoint Class with Ellen', VSH, '2114 Central St', '$90', 'https://velvetstitchhouse.com/products/beginner-class-with-ellen-1-5-2027-evening', _vd),
+    n('2027-01-20', '6:00pm - 8:00pm', 'Beginner Needlepoint Class with Ellen', VSH, '2114 Central St', '$90', 'https://velvetstitchhouse.com/products/beginner-class-with-ellen-1-20-2027-evening', _vd),
+] + [n(d, t, 'Beginner Needlepoint Class', 'Third Coast Stitches (Old Town Chicago, ~65 min)', '1365 N Wells St', '$115',
+       'https://www.thirdcoaststitches.com/products/december-2026-beginner-classes',
+       'Two-hour beginner class. Price includes beginner canvas, fibers, needle, instruction, scissors and a project bag. No refunds (store credit only).')
+     for d, t in [('2026-12-07', '6:00pm - 8:00pm'), ('2026-12-08', '6:00pm - 8:00pm'), ('2026-12-12', '9:00am - 11:00am')]]
+rows.append(n('2026-12-13', '10:00am - 1:00pm', 'Gusseted Stand-up Finishing Class with LeighAnn Tucci', 'The Pepper Pot (Barrington, ~30 min)', '200 Applebee St', '$250',
+              'https://thepepperpot.co/products/gussetted-stand-up-class-with-leighann-tucci',
+              'Finish a stitched rectangle or square canvas into a stand-up piece. You provide the stitched canvas, fabric or ribbon and cording; all other materials provided.'))
+# (4) Extra libraries on platforms the fetchers skip: refreshed from the sweep's parked adult rows (intake/2026-12-05/_parked_adult.ndjson).
+PARK_ORG = {'Palatine Public Library District': 'Palatine PL', 'Barrington Area Library': 'Barrington Area PL', 'Cary Area Public Library': 'Cary Area PL',
+            'Community Library (Salem Lakes, WI)': 'Community Library (Salem Lakes, WI)', 'Deerfield Park District': 'Deerfield Park District', 'Elawa Farm': 'Elawa Farm',
+            'Fox Lake District Library': 'Fox Lake District Library', 'Highwood Public Library': 'Highwood PL', 'Johnsburg Public Library District': 'Johnsburg PL',
+            'Kenosha Public Library': 'Kenosha PL', 'Kenosha Public Museum': 'Kenosha Public Museum', 'McHenry Public Library District': 'McHenry PL',
+            'Skokie Public Library': 'Skokie PL', 'Vernon Area Public Library': 'Vernon Area PL', 'Woodstock Recreation': 'Woodstock Recreation Dept'}
+PARK_PICK = re.compile(r'^(Lasercut Winter|Hand Sew a Button|Duct Tape|3D Printing Pens|DIY Lunar|Deck the Table|Felted Winter|Red and White Fluff|Word of the Year|'
+                       r'Ceramics Wheel|Kitchen Herbalism|Paper White|Holiday Cards with|Accordion Hinge|Beeswax Candle|Gnome for|CD Clock|Art Workshop for Adults|'
+                       r'FELT COOKIE|MILK JUG|Adults & Crafts|DIY Sewn Binding|Fused Glass|Workshop: Hand-Painted|Vintage Costume|Stamping with|Mason Jar|Heart Pillows|Faux Stained|'
+                       r'Snowman Hand Warmer|Resin Bookmarks|Crochet for Beginners|Laser Activity|Buttercream|Sublimated|DIY Journal Pouch|Cricut Activity|'
+                       r'Laser Cut Greeting|Tying Lucky|Maker Class:|Art Workshop: Watercolor|Intro to the Cricut)')
+def _t(x):
+    return re.sub(r'(AM|PM)', lambda q: q.group(1).lower(), x)
+_pf = os.path.join(HERE, '..', '..', 'intake', '2026-12-05', '_parked_adult.ndjson')
+_cric = set()
+_pf2 = os.path.join(HERE, '..', '..', 'intake', '2026-12-22', '_parked_adult.ndjson')
+_new = [json.loads(l) for l in open(_pf2) if l.strip()] if os.path.exists(_pf2) else []
+_reswept = {r['org'] for r in _new}      # for these orgs the newer sweep wins; 12/05 rows may be stale
+if os.path.exists(_pf):
+    for _l in open(_pf):
+        if not _l.strip(): continue
+        _r = json.loads(_l)
+        if _r['org'] not in PARK_ORG or _r['org'] in _reswept or not PARK_PICK.match(_r['name']): continue
+        _nm = re.split(r'\s+[•/]\s+| Registration begins', _r['name'])[0].strip()
+        if _nm.startswith('Cricut Activity'):          # 30-minute slots, many per day: keep the first of each day
+            if (_nm, _r['date']) in _cric: continue
+            _cric.add((_nm, _r['date']))
+        _ds = [p for p in _r['raw'].split(' | ')[1:] if not re.search(r'\d{4}|groups:|age:|type:|Reg:|cost field|Audiences|Adult category|Instructor:|^Register', p) and p != _r.get('location') and len(p) > 25]
+        _desc = (' '.join(p for p in _ds if not p.startswith('Registration begins')) or _nm)[:300]
+        if _nm.startswith('Cricut Activity'): _desc += ' Offered in several 30-minute slots that day.'
+        _c = _r.get('cost') or ''
+        rows.append(h(_r['date'], _t(_r['time']) if _r['time'] else '', _nm, PARK_ORG[_r['org']], (_r.get('location') or '').split(',')[0], _c.split(' (')[0] if _c.startswith('$') and 'non-members' in _c else (_c or ('Free' if 'Library' in _r['org'] else CU)),
+                      _r['url'], _desc, reg='Yes'))
+# (5) 2026-12-22 sweep's parked adult rows. Libraries the fetchers cover, and Antioch, are handled above.
+PARK_ORG.update({'Gurnee Park District': 'Gurnee PD', 'Crystal Lake Park District': 'Crystal Lake Park District', 'Nippersink District Library': 'Nippersink PL',
+                 'Grayslake Area Chamber of Commerce / Village Center': 'Grayslake Village Center listing', 'Skokie Park District': 'Skokie Park District',
+                 'Volo Bog State Natural Area (IDNR)': 'Volo Bog (IDNR)', 'Wheeling Park District': 'Wheeling Park District',
+                 'Crabtree Nature Center (Forest Preserves of Cook County)': 'Forest Preserves of Cook County'})
+PICK2 = re.compile(r'^(Lasercut Winter|Intro to the Library.s Sewing|Hand Sew|Duct Tape|DIY Lunar|Vision Board|Little Bowls|Winter Pizza Pan|You Light Up|'
+                   r'Valentines Day Countdown|Cards from the Heart|Valentine Card Upcycling|Felting|Cookie Decorating|Beginner Sourdough|Ceramics Wheel|Watercolor Card|'
+                   r'Brushes and|Kitchen Herbalism|Accordion|Beeswax|Valentine|CD Clock|Candles & Cannolis|Hat or Tote|Chunky Knit|Adult Learn to Sew|'
+                   r'Art Workshop|12 Months of Art|MILK JUG|Adults & Crafts|Winter Acrylic|Fused Glass|Workshop:|Mason Jar|Heart Pillows|Stamping with|Faux Stained|'
+                   r'Calendar and Card|Fleece Blanket|The Great Seed|Cricut Activity|Resin Bookmarks|Crochet for Beginners|Laser Activity|Buttercream|Sublimated|DIY Journal|'
+                   r'Taller de Pintura|Winter Embroidery|Drop Spindle|Kokedama|Neckwarmer|Culture and Craft|Maker Class|Intro to the Cricut|Still-Life|Paint & Sip|Galentines|Fun with Fusing)')
+for _r in _new:
+    if _r['org'] not in PARK_ORG or not PICK2.match(_r['name']): continue
+    if re.search(r'\d-week|two-part|2 week class|\(2 Day', _r['raw'] + _r['name'] + ' ' + str(_r.get('notes', '')), re.I): continue     # multi-session series
+    _nm = re.split(r'\s+[•/]\s+| Registration begins', _r['name'])[0].strip().replace(' adult program', '')
+    _nm = re.sub(r'\s*/\s*Actividad.*$', '', _nm).replace('12 Months of Art : JANUARY', '12 Months of Art: January').replace('MILK JUG SEED STARTER', 'Milk Jug Seed Starter')
+    if _nm.startswith('Cricut Activity'):          # many 30-minute slots: keep the first of each day
+        if (_nm, _r['date']) in _cric: continue
+        _cric.add((_nm, _r['date']))
+    _ds = [html.unescape(re.sub(r'<[^>]+>', ' ', p)).strip() for p in _r['raw'].split(' | ')[1:]
+           if not re.search(r'\d{4}|groups:|age:|type:|tags:|Reg:|cost field|Audiences|Adult category|calendar|is_free|Instructor:|^Register|^Registration|https?:', p)
+           and p != _r.get('location') and len(p) > 25]
+    _desc = (' '.join(_ds) or _nm)[:300]
+    if _nm.startswith('Cricut Activity'): _desc += ' Offered in several 30-minute slots that day.'
+    _wh = html.unescape(re.sub(r'<[^>]+>', ' ', _r.get('location') or '')).strip().split(',')[0]
+    _lib = 'Library' in _r['org']
+    _tm = _t(_r.get('time') or '')
+    _sm = re.match(r'(\d+:\d\d\s*[ap]m) - (\d+:\d\d\s*[ap]m)', _tm)
+    rows.append(h(_r['date'], _tm, _nm, PARK_ORG[_r['org']], re.sub(r'\s+', ' ', _wh), _r.get('cost') or ('Free' if _lib else CU), _r['url'], _desc))
+rows += [
+    h('2027-01-25', '6:00pm', 'Watercolor Aurora Borealis', 'Grayslake Area PL', 'Meeting Room ABC', 'Free', 'https://grayslake.librarycalendar.com/event/watercolor-aurora-borealis-jeff-bostrum-69624', 'Watercolor painting class with Jeff Bostrum. Registration required.'),
+]
+# (6) Needlepoint shops, /products.json re-pulled 2026-12-22.
+rows += [n(d, t, 'Beginner Needlepoint Class', 'Third Coast Stitches (Old Town Chicago, ~65 min)', '1365 N Wells St', '$115',
+           'https://www.thirdcoaststitches.com/products/january-2027-beginner-classes',
+           'Two-hour beginner class. Price includes beginner canvas, fibers, needle, instruction, scissors and a project bag.')
+         for d, t in [('2027-01-05', '6:00pm - 8:00pm'), ('2027-01-09', '9:00am - 11:00am'), ('2027-01-12', '6:00pm - 8:00pm'), ('2027-01-13', '6:00pm - 8:00pm'),
+                      ('2027-01-19', '6:00pm - 8:00pm'), ('2027-01-23', '9:00am - 11:00am'), ('2027-01-27', '6:00pm - 8:00pm')]]
+for r in rows:
+    if r['date'] == '2027-01-23' and r['org'].startswith('Third Coast'): r['left'] = 0      # sold out on 12/22
+rows += [
+    n('2027-01-09', '10:00am - 1:00pm', 'Magnet Flat Finishing Class', 'The Pepper Pot (Barrington, ~30 min)', '200 Applebee St', '$100',
+      'https://thepepperpot.co/products/magnet-flat-finishing-class-january-9-2027-10-00-am', 'Turn a finished needlepoint canvas into a refrigerator or badge magnet.'),
+    n('2027-01-10', '10:00am - 1:00pm', 'Clip-on Bag Tag Finishing Class', 'The Pepper Pot (Barrington, ~30 min)', '200 Applebee St', '$100',
+      'https://thepepperpot.co/products/clip-on-bag-tag-finishing-class-january-10-2027-10-am', 'Turn a small finished needlepoint canvas into an ornament-style bag tag.'),
+]
+rows += [
+    h('2027-02-16', '3:00pm - 4:30pm', 'Beginner Sewing - Microwavable Neck Warmer', 'Grayslake Area PL', 'Meeting Room AB', 'Free', 'https://grayslake.librarycalendar.com/event/beginner-sewing-tba-62025', 'Learn how to use a sewing machine while making your own rice-filled neck warmer. Registration required.'),
+    h('2027-02-16', '5:30pm - 7:00pm', 'Beginner Sewing - Microwavable Neck Warmer', 'Grayslake Area PL', 'Meeting Room AB', 'Free', 'https://grayslake.librarycalendar.com/event/beginner-sewing-microwavable-neck-warmer-66895', 'Learn how to use a sewing machine while making your own rice-filled neck warmer. Registration required.'),
+    h('2027-02-24', '6:30pm - 8:00pm', 'ARTessence', 'Wauconda Area PL', 'Lincoln Room', 'Free', 'https://www.wauclib.org/event/artessence-75068', 'Learn simple elements of design to make a unique piece of art with a variety of art mediums and mixed media material.'),
+    h('2027-02-25', '1:00pm - 2:30pm', 'ARTessence', 'Wauconda Area PL', 'Lincoln Room', 'Free', 'https://www.wauclib.org/event/artessence-75069', 'Learn simple elements of design to make a unique piece of art with a variety of art mediums and mixed media material.'),
+]
 # Deerfield PL runs Felt Wreaths as a registration lottery (max 1, 8-9 on the waitlist): not "Full", just a lottery.
 for r in rows:
     if r['org'].startswith('Deerfield PL') and r['name'].startswith('Felt Wreaths'):
         r['left'] = None
         r['desc'] += ' Registration is by lottery: join the waitlist to enter.'
+# Deerfield PL lotteries: you join a waitlist to enter, so "Full" would be wrong.
+for r in rows:
+    if r['org'].startswith('Deerfield PL') and re.search(r'lottery|Waitlist to enter', r['desc'], re.I):
+        r['left'] = None
 # drop exact duplicates (same date, time, name, org)
 _seen, _u = set(), []
 for r in rows:
@@ -244,7 +380,7 @@ rows.sort(key=lambda r: (r['date'], r['time']))
 ORG_ZIP = {'Grayslake': '60030', 'Wauconda': '60084', 'Fox Lake': '60020', 'North Chicago': '60064', 'Fremont PL': '60060', 'Warren-Newport': '60031', 'Lake Villa': '60046', 'Round Lake Area PL': '60073',
            'Waukegan': '60085', 'Zion-Benton': '60099', 'Ela Area': '60047', 'Highland Park': '60035',
            'Northbrook': '60062', 'Indian Trails': '60090', 'Mount Prospect': '60056', 'Michaels Gurnee': '60031',
-           'Gurnee PD': '60031', 'Deerfield PL': '60015', 'Deerfield Park': '60015', 'Palatine': '60067', 'Highwood': '60040', 'Cary': '60013', 'Lake Bluff': '60044', 'McHenry PL': '60050', 'Vernon Area': '60069', 'Community Library': '53168', 'Skokie': '60077', 'Heller': '60035', 'Vernon Hills': '60061', 'Forest Preserves of Cook': '60010', 'Elawa': '60045', 'Brushwood': '60015', 'Third Coast': '60610', 'Velvet Stitch': '60201'}
+           'Gurnee PD': '60031', 'Deerfield PL': '60015', 'Deerfield Park': '60015', 'Palatine': '60067', 'Highwood': '60040', 'Cary': '60013', 'Lake Bluff': '60044', 'McHenry PL': '60050', 'Vernon Area': '60069', 'Community Library': '53168', 'Skokie': '60077', 'Heller': '60035', 'Vernon Hills': '60061', 'Forest Preserves of Cook': '60010', 'Elawa': '60045', 'Brushwood': '60015', 'Third Coast': '60610', 'Velvet Stitch': '60201', 'Barrington Area': '60010', 'Johnsburg': '60051', 'Woodstock': '60098', 'The Pepper Pot': '60010', 'Nippersink': '60081', 'Crystal Lake': '60014', 'Volo Bog': '60041', 'Wheeling': '60090'}
 def zip_for(r):
     o, w = r['org'], r['where'] or ''
     if o.startswith('Antioch'):

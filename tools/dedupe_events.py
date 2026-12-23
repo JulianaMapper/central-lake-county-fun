@@ -32,8 +32,9 @@ INDEX = os.path.join(ROOT, 'index.html')
 
 def title_tokens(name):
     n = (name or '').lower()
-    n = re.sub(r'\[[^\]]*\]', '', n)          # "[In Person]" is venue noise
-    n = n.replace('’', "'")
+    # only format tags are noise; "[Pairs Division]" / "[Teams Division]" are different sessions
+    n = re.sub(r'\[(in[- ]person|virtual|offsite|online)\]', '', n)
+    n = n.replace('’', "'").replace('&', ' and ')
     return frozenset(re.sub(r'[^a-z0-9]+', ' ', n).split())
 
 

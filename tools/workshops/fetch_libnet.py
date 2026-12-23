@@ -7,6 +7,7 @@ HOSTS = {
  'deerfield':'Deerfield PL','zblibrary':'Zion-Benton PL','eapl':'Ela Area PL (Lake Zurich)',
  'hplibrary':'Highland Park PL','northbrook':'Northbrook PL','indiantrails':'Indian Trails PL',
  'mppl':'Mount Prospect PL','aapld':'Algonquin Area PL',
+ 'grayslake':'Grayslake Area PL',
 }
 CRAFT = re.compile(r'sew|quilt|knit|crochet|embroider|cross[- ]stitch|needle|paint|watercolor|acrylic|canvas|wreath|'
     r'pottery|clay|ceramic|candle|soap|macram|weav|felt|fiber|yarn|bead|jewel|resin|calligraph|letter|draw|sketch|'
@@ -21,7 +22,7 @@ ADULT = re.compile(r'adult|18\+|21\+|all ages|senior|grown', re.I)
 
 def fetch(host):
     h = host if '.' in host else f'{host}.libnet.info'
-    req = json.dumps({"private":False,"date":"2026-10-30","days":120,"locations":[],"ages":[],"types":[]})
+    req = json.dumps({"private":False,"date":"2026-12-22","days":100,"locations":[],"ages":[],"types":[]})
     url = f'https://{h}/eeventcaldata?event_type=0&req=' + urllib.parse.quote(req)
     try:
         r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0'}), timeout=60)

@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 HOSTS = {'grayslake.librarycalendar.com': 'Grayslake Area PL', 'www.fllib.org': 'Fox Lake District Library',
          'www.wauclib.org': 'Wauconda Area PL'}
 UA = {'User-Agent': 'Mozilla/5.0 (Macintosh) Chrome/124'}
-START, END = datetime.date(2026, 10, 30), datetime.date(2027, 2, 28)
+START, END = datetime.date(2026, 12, 22), datetime.date(2027, 3, 31)
 CRAFT = re.compile(r'sew|quilt|knit|crochet|embroider|stitch|paint|watercolor|wreath|pottery|clay|candle|soap|macram|weav|'
                    r'felt|bead|jewel|resin|calligraph|draw|sketch|collage|terrarium|succulent|floral|centerpiece|ornament|'
                    r'gnome|marbl|pillow|cutting board|craft|diy|make (?:a|your)|maker|cricut|laser|3d print|screen print|block print|stamp|card making|'
@@ -26,7 +26,7 @@ def day(args):
     out = []
     for art in re.findall(r'(?s)<article class="event-card.*?</article>', t):
         groups = re.findall(r'This event is in the "([^"]+)" group', art)
-        a = re.search(r'aria-label="View Details - &quot;(.*?)&quot; on (.*?)" href="([^"]+)"', art)
+        a = re.search(r'aria-label="(?:View Details|Register Now) - &quot;(.*?)&quot; on (.*?)" href="([^"]+)"', art)
         if a:
             out.append(dict(title=html.unescape(a.group(1)), label=html.unescape(a.group(2)), href=a.group(3), groups=groups, date=str(d)))
     return host, d, out, None

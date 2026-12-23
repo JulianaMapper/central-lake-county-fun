@@ -1,0 +1,22 @@
+[
+ {
+  "date": "2027-01-18",
+  "day": "Monday",
+  "time": "10:00AM - 12:30PM",
+  "timeOfDay": "Morning",
+  "name": "MLK Jr. HP Day of Service - Park Fitness Location",
+  "type": "Movement / Sports",
+  "org": "Highland Park Public Library",
+  "location": "Highland Park Public Library",
+  "age": "Adults, Family, Teens",
+  "ageGroup": "family",
+  "audience": "family",
+  "cost": "Free",
+  "reg": "No",
+  "regStatus": "",
+  "url": "https://hplibrary.org/event/18168369",
+  "notes": "Community, Outreach",
+  "drive": 30,
+  "zip": "60035"
+ }
+]

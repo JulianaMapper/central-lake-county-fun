@@ -1,0 +1,418 @@
+intake 2026-12-22: 4516 rows, 104 orgs, window 2026-12-22..2027-03-31
+
+CANCELLED / MOVED — no intake row announces a cancellation.
+
+GONE FROM SOURCE — 788 live events in 2026-12-22..2027-03-31 that are in scope today but their own org no longer lists.
+  (rows the current policy wouldn't collect are excluded here and reported as LEGACY below)
+
+  McHenry County Conservation District: 83/147 missing (56%)  ⚠️ SUSPICIOUS — check the parser before deleting anything
+      2026-12-22  Free Admission at Lost Valley Visitor Center at Glacial Park
+      2026-12-22  Free Admission at Prairieview Education Center
+      2026-12-23  Free Admission at Lost Valley Visitor Center at Glacial Park
+      2026-12-26  Free Admission at Lost Valley Visitor Center at Glacial Park
+      2026-12-27  Free Admission at Lost Valley Visitor Center at Glacial Park
+      2026-12-28  Free Admission at Lost Valley Visitor Center at Glacial Park
+      2026-12-29  Free Admission at Lost Valley Visitor Center at Glacial Park
+      2026-12-29  Free Admission at Prairieview Education Center
+      2026-12-30  Free Admission at Lost Valley Visitor Center at Glacial Park
+      2027-01-02  Free Admission at Lost Valley Visitor Center at Glacial Park
+      2027-01-03  Free Admission at Lost Valley Visitor Center at Glacial Park
+      2027-01-04  Free Admission at Lost Valley Visitor Center at Glacial Park
+      ... and 71 more
+
+  Skokie Park District: 67/124 missing (54%)  ⚠️ SUSPICIOUS — check the parser before deleting anything
+      2026-12-22  Free Admission at Emily Oaks Nature Center
+      2026-12-22  Winter Break Public Skate, Afternoon
+      2026-12-23  Free Admission at Emily Oaks Nature Center
+      2026-12-26  Free Admission at Emily Oaks Nature Center
+      2026-12-27  Free Admission at Emily Oaks Nature Center
+      2026-12-28  Free Admission at Emily Oaks Nature Center
+      2026-12-29  Free Admission at Emily Oaks Nature Center
+      2026-12-30  Free Admission at Emily Oaks Nature Center
+      2027-01-02  Free Admission at Emily Oaks Nature Center
+      2027-01-03  Free Admission at Emily Oaks Nature Center
+      2027-01-04  Free Admission at Emily Oaks Nature Center
+      2027-01-05  Storybook Corner
+      ... and 55 more
+
+  River Trail Nature Center (Forest Preserves of Cook County): 63/123 missing (51%)  ⚠️ SUSPICIOUS — check the parser before deleting anything
+      2026-12-22  Free Admission at River Trail Nature Center
+      2026-12-22  Small Serendipity
+      2026-12-22  Wildlife Connections
+      2026-12-22  Small Serendipity
+      2026-12-22  Wildlife Connections
+      2026-12-23  Free Admission at River Trail Nature Center
+      2026-12-24  Free Admission at River Trail Nature Center
+      2026-12-26  Free Admission at River Trail Nature Center
+      2026-12-27  Free Admission at River Trail Nature Center
+      2026-12-28  Free Admission at River Trail Nature Center
+      2026-12-29  Free Admission at River Trail Nature Center
+      2026-12-30  Free Admission at River Trail Nature Center
+      ... and 51 more
+
+  Crabtree Nature Center (Forest Preserves of Cook County): 59/83 missing (71%)  ⚠️ SUSPICIOUS — check the parser before deleting anything
+      2026-12-22  Free Admission at Crabtree Nature Center
+      2026-12-23  Free Admission at Crabtree Nature Center
+      2026-12-24  Free Admission at Crabtree Nature Center
+      2026-12-26  Free Admission at Crabtree Nature Center
+      2026-12-27  Free Admission at Crabtree Nature Center
+      2026-12-28  Free Admission at Crabtree Nature Center
+      2026-12-29  Free Admission at Crabtree Nature Center
+      2026-12-30  Free Admission at Crabtree Nature Center
+      2026-12-31  Free Admission at Crabtree Nature Center
+      2027-01-02  Free Admission at Crabtree Nature Center
+      2027-01-03  Free Admission at Crabtree Nature Center
+      2027-01-04  Free Admission at Crabtree Nature Center
+      ... and 47 more
+
+  Crystal Lake Park District: 58/89 missing (65%)  ⚠️ SUSPICIOUS — check the parser before deleting anything
+      2027-01-02  Free Admission at Crystal Lake Nature Center
+      2027-01-03  Free Admission at Crystal Lake Nature Center
+      2027-01-04  Free Admission at Crystal Lake Nature Center
+      2027-01-05  Free Admission at Crystal Lake Nature Center
+      2027-01-06  Free Admission at Crystal Lake Nature Center
+      2027-01-07  Free Admission at Crystal Lake Nature Center
+      2027-01-08  Free Admission at Crystal Lake Nature Center
+      2027-01-09  Free Admission at Crystal Lake Nature Center
+      2027-01-10  Free Admission at Crystal Lake Nature Center
+      2027-01-11  Free Admission at Crystal Lake Nature Center
+      2027-01-12  Free Admission at Crystal Lake Nature Center
+      2027-01-13  Free Admission at Crystal Lake Nature Center
+      ... and 46 more
+
+  Ela Area Public Library: 54/142 missing (38%)
+      2026-12-22  Craft-a-Palooza
+      2026-12-22  Quest: Kids RPG Club (grades 3-5)
+      2026-12-22  Wrap It Up!
+      2026-12-24  Holiday Closing
+      2026-12-25  Holiday Closing
+      2026-12-27  Smart Cookies Read - Children's Winter Reading Program
+      2027-01-03  Smart Cookies Read - Children's Winter Reading Program
+      2027-01-10  Smart Cookies Read - Children's Winter Reading Program
+      2027-01-11  Watch Our Hoa Mai Bloom
+      2027-01-12  Watch Our Hoa Mai Bloom
+      2027-01-13  Watch Our Hoa Mai Bloom
+      2027-01-14  Watch Our Hoa Mai Bloom
+      ... and 42 more
+
+  Kenosha County Parks (Bristol Woods Park): 50/97 missing (52%)  ⚠️ SUSPICIOUS — check the parser before deleting anything
+      2027-01-02  Free Admission at Pringle Nature Center
+      2027-01-03  Free Admission at Pringle Nature Center
+      2027-01-05  Free Admission at Pringle Nature Center
+      2027-01-06  Free Admission at Pringle Nature Center
+      2027-01-07  Free Admission at Pringle Nature Center
+      2027-01-08  Free Admission at Pringle Nature Center
+      2027-01-09  Free Admission at Pringle Nature Center
+      2027-01-10  Free Admission at Pringle Nature Center
+      2027-01-12  Free Admission at Pringle Nature Center
+      2027-01-13  Free Admission at Pringle Nature Center
+      2027-01-14  Free Admission at Pringle Nature Center
+      2027-01-15  Free Admission at Pringle Nature Center
+      ... and 38 more
+
+  Park District of Highland Park: 47/121 missing (39%)
+      2026-12-22  Free Admission at Heller Nature Center
+      2026-12-23  Free Admission at Heller Nature Center
+      2026-12-26  Free Admission at Heller Nature Center
+      2026-12-28  Free Admission at Heller Nature Center
+      2026-12-29  Free Admission at Heller Nature Center
+      2026-12-30  Free Admission at Heller Nature Center
+      2027-01-02  Free Admission at Heller Nature Center
+      2027-01-05  Free Admission at Heller Nature Center
+      2027-01-06  Free Admission at Heller Nature Center
+      2027-01-07  Free Admission at Heller Nature Center
+      2027-01-08  Free Admission at Heller Nature Center
+      2027-01-09  Free Admission at Heller Nature Center
+      ... and 35 more
+
+  Round Lake Area Park District: 42/79 missing (53%)  ⚠️ SUSPICIOUS — check the parser before deleting anything
+      2027-01-02  Free Admission at Prairie Grass Nature Museum
+      2027-01-03  Free Admission at Prairie Grass Nature Museum
+      2027-01-05  Free Admission at Prairie Grass Nature Museum
+      2027-01-06  Free Admission at Prairie Grass Nature Museum
+      2027-01-07  Free Admission at Prairie Grass Nature Museum
+      2027-01-09  Free Admission at Prairie Grass Nature Museum
+      2027-01-10  Free Admission at Prairie Grass Nature Museum
+      2027-01-12  Free Admission at Prairie Grass Nature Museum
+      2027-01-13  Free Admission at Prairie Grass Nature Museum
+      2027-01-14  Free Admission at Prairie Grass Nature Museum
+      2027-01-16  Free Admission at Prairie Grass Nature Museum
+      2027-01-17  Free Admission at Prairie Grass Nature Museum
+      ... and 30 more
+
+  Warren-Newport Public Library: 33/241 missing (14%)
+      2026-12-22  Candy Cane Hunt/Búsqueda de Bastones de Menta
+      2026-12-23  Candy Cane Hunt/Búsqueda de Bastones de Menta
+      2027-01-13  Snowball Hunt/Caza de Bolas de Nieve
+      2027-02-01  Blind Date with a Book
+      2027-02-01  Cancer Prevention & Support
+      2027-02-01  Our History, Our Voice
+      2027-02-02  Blind Date with a Book
+      2027-02-03  Blind Date with a Book
+      2027-02-04  Blind Date with a Book
+      2027-02-05  Blind Date with a Book
+      2027-02-06  Blind Date with a Book
+      2027-02-07  Blind Date with a Book
+      ... and 21 more
+
+  Lake County Forest Preserves: 29/63 missing (46%)
+      2026-12-22  Make Your Own Mini Clay Sculpture
+      2026-12-26  Free Admission at Edward L. Ryerson Welcome Center
+      2026-12-27  Free Admission at Edward L. Ryerson Welcome Center
+      2027-01-02  Free Admission at Edward L. Ryerson Welcome Center
+      2027-01-03  Free Admission at Edward L. Ryerson Welcome Center
+      2027-01-08  Free Admission at Edward L. Ryerson Welcome Center
+      2027-01-09  Free Admission at Edward L. Ryerson Welcome Center
+      2027-01-10  Free Admission at Edward L. Ryerson Welcome Center
+      2027-01-15  Free Admission at Edward L. Ryerson Welcome Center
+      2027-01-16  Free Admission at Edward L. Ryerson Welcome Center
+      2027-01-17  Free Admission at Edward L. Ryerson Welcome Center
+      2027-01-22  Free Admission at Edward L. Ryerson Welcome Center
+      ... and 17 more
+
+  Wauconda Area Public Library: 23/108 missing (21%)
+      2026-12-22  Olaf's Play Day
+      2026-12-26  Take & Make Crafts - Sound Makers
+      2026-12-26  Take and Make - Sound Makers
+      2026-12-27  Take & Make Crafts - Decorate Trees/Stockings
+      2027-01-02  Take and Make - Sound Makers
+      2027-01-02  Take & Make Crafts - A sweater for Bear
+      2027-01-09  Take & Make Crafts - A sweater for Bear
+      2027-01-09  Take & Make Crafts - Hot Coco
+      2027-01-16  Take & Make Crafts - Hot Coco
+      2027-01-16  Take & Make Crafts - Paper Penguins
+      2027-01-23  Take & Make Crafts - Paper Penguins
+      2027-01-23  Take & Make Crafts - Will Groundhog See his Shadow?
+      ... and 11 more
+
+  Zion-Benton Public Library District: 22/94 missing (23%)
+      2026-12-22  Gingerbread House Building for kids and their families
+      2026-12-22  Gingerbread Houses
+      2026-12-28  FRIENDS of the Zion-Benton Public Library - Give Back To You
+      2026-12-28  Aging and Disability Resource Network
+      2027-01-06  Mobile Office Hours with Senator Mary Edly-Allen
+      2027-01-20  Seed Library
+      2027-01-20  Teen VS Procrastination
+      2027-01-21  Finer Things Club: Pop Queens Listening Party
+      2027-01-21  Seed Library
+      2027-01-25  FRIENDS of the Zion-Benton Public Library
+      2027-01-25  Make Art Badly: Tea Party Painting
+      2027-01-27  Crochet Club: Waffle Headband
+      ... and 10 more
+
+  Village of Grayslake / Heritage Center / Festivals: 21/39 missing (54%)  ⚠️ SUSPICIOUS — check the parser before deleting anything
+      2026-12-23  Free Admission at Grayslake Heritage Center & Museum
+      2026-12-26  Free Admission at Grayslake Heritage Center & Museum
+      2026-12-30  Free Admission at Grayslake Heritage Center & Museum
+      2026-12-31  Free Admission at Grayslake Heritage Center & Museum
+      2027-01-02  Free Admission at Grayslake Heritage Center & Museum
+      2027-01-06  Free Admission at Grayslake Heritage Center & Museum
+      2027-01-07  Free Admission at Grayslake Heritage Center & Museum
+      2027-01-08  Free Admission at Grayslake Heritage Center & Museum
+      2027-01-09  Free Admission at Grayslake Heritage Center & Museum
+      2027-01-13  Free Admission at Grayslake Heritage Center & Museum
+      2027-01-14  Free Admission at Grayslake Heritage Center & Museum
+      2027-01-15  Free Admission at Grayslake Heritage Center & Museum
+      ... and 9 more
+
+  Fox Lake District Library: 21/99 missing (21%)
+      2026-12-22  Foxy's Little Gamers: Winter Games
+      2026-12-26  Grab and Go: Chalk Snowflakes
+      2026-12-26  Grab and Go: Mitten Wreath
+      2027-01-02  Grab and Go: Chalk Snowflakes
+      2027-01-02  Grab and Go: Handprint Penguin
+      2027-01-04  Adult/Young Adult Grab and Go Crafts
+      2027-01-09  Grab and Go: Handprint Penguin
+      2027-01-09  Grab and Go: Melted Snowman
+      2027-01-16  Foxy's Stuffie Sleepaway Ski Lodge
+      2027-01-16  Grab and Go: Melted Snowman
+      2027-01-23  Foxy's Stuffie Sleepaway Ski Lodge
+      2027-01-23  Grab and Go: Toucan
+      ... and 9 more
+
+  Antioch Public Library District: 12/147 missing (8%)
+      2026-12-22  Minis Meet-up
+      2026-12-22  Open Workshop
+      2026-12-22  Gentle Yoga, Movement and Breath
+      2026-12-22  Family Game Night
+      2026-12-22  DIY Matching Jewelry Set for Teens
+      2026-12-23  Group B Homeschool Art Program Positive/Negative Space Regis
+      2026-12-24  Open Workshop
+      2026-12-29  Open Workshop
+      2026-12-30  Walk-In Family Storytime
+      2027-01-01  Puzzle Pack
+      2027-01-08  YA Lit Box
+      2027-01-19  Tween Genre Lit Kits
+
+  Skokie Public Library: 11/159 missing (7%)
+      2026-12-22  Libranimals Social
+      2027-01-06  One-on-One Studio Help
+      2027-01-06  Services of Apna Ghar
+      2027-01-13  One-on-One Studio Help
+      2027-01-20  One-on-One Studio Help
+      2027-01-27  One-on-One Studio Help
+      2027-02-03  One-on-One Studio Help
+      2027-02-10  One-on-One Studio Help
+      2027-02-17  One-on-One Studio Help
+      2027-02-24  One-on-One Studio Help
+      2027-02-28  Family History Interviews
+
+  Round Lake Area Public Library: 10/91 missing (11%)
+      2026-12-22  Frosted & Fabulous | ¡Cupcakes fabulosos!
+      2026-12-30  Where is Brink?
+      2027-01-02  Round Lake Reads
+      2027-01-02  Round Lake Temporary Tattoo Studio (Start Date)
+      2027-01-15  Concurso de Escritura de Invierno
+      2027-01-15  Round Lake Reads
+      2027-01-25  Crystal Bowl Meditation
+      2027-01-31  Round Lake Temporary Tattoo Studio (End Date)
+      2027-02-01  Round Lake Reads
+      2027-02-15  Round Lake Reads
+
+  Deerfield Public Library: 10/143 missing (7%)
+      2027-01-01  Weird but True museum
+      2027-01-02  Weird but True museum
+      2027-01-03  Weird but True museum
+      2027-01-04  Baby Book Bunch
+      2027-01-04  Weird but True museum
+      2027-01-19  Funny on Purpose with Sasheer Zamata
+      2027-02-01  Baby Book Bunch
+      2027-02-02  Teen Book Bunch
+      2027-02-03  Changes to the ACT/SAT and the College Admission Process
+      2027-02-18  Navigating Hallowed Ground with David Grann
+
+  Northbrook Public Library: 9/93 missing (10%)
+      2026-12-22  Drop-In Games
+      2027-01-17  Amateur Radio Exam
+      2027-01-19  Andertoons Drawing Workshops (Grades K-6)
+      2027-01-22  Library Opens at 12:00PM
+      2027-01-26  Glass Fusion: Suncatcher (Age 13-Adult) - Virtual
+      2027-02-11  Glass Fusion: Mosaic Dish (Age 13-Adult) - Virtual
+      2027-02-16  Andertoons Drawing Workshops (Grades K-6)
+      2027-02-21  Amateur Radio Exam
+      2027-02-23  Northbrook Writes: Mapping Want
+
+  Cook Memorial Public Library District: 8/115 missing (7%)
+      2026-12-22  Books, Snacks & Chat
+      2026-12-22  Winter Break at the Library
+      2026-12-23  Lambs Farm
+      2026-12-23  Court of Spruce
+      2026-12-23  Pebbleshire Apartments
+      2026-12-23  The Park Butterfield
+      2026-12-29  Toddlers Playdate @ the Library! - (13-35 mos w/ adult)
+      2027-01-06  Organizing 101: Organizing Anything Anywhere
+
+  Indian Trails Public Library District: 8/149 missing (5%)
+      2026-12-22  Candy Construction Crew - Grades K-5
+      2026-12-22  Candy Architects - Grades 6-8
+      2027-01-01  Community Weaving Project
+      2027-01-04  High School Volunteer Kits
+      2027-01-06  Library Board Workshop
+      2027-02-01  Community Weaving Project
+      2027-02-01  High School Volunteer Kits
+      2027-02-03  Library Board Workshop
+
+  Palatine Public Library District: 6/103 missing (6%)
+      2026-12-22  The Floor is Lava
+      2026-12-22  Wizard Winter Wonderland
+      2026-12-26  Crafty Kits
+      2027-01-09  Teen Mini Art Gallery
+      2027-01-16  Teen Mini Art Gallery
+      2027-01-23  Teen Mini Art Gallery
+
+  McHenry Public Library District: 5/58 missing (9%)
+      2026-12-22  Preschool Storytime
+      2026-12-26  Fiestas Alrededor del Mundo/Holidays Around the World
+      2026-12-26  Home of the Sparrow Giving Tree
+      2027-01-09  January Take Home Craft: Cotton Pad Snowman
+      2027-02-13  February Take Home Craft: Heart Hedgehog
+
+  Waukegan Public Library: 4/59 missing (7%)
+      2027-02-04  PNG placeholder
+      2027-02-11  PNG placeholder
+      2027-02-18  PNG placeholder
+      2027-02-25  PNG placeholder
+
+  Vernon Area Public Library: 3/100 missing (3%)
+      2026-12-22  Wiggling Ones (9:30 am, Drop-in)
+      2026-12-22  Wiggling Ones (10:30 am, Drop-in)
+      2027-01-02  Little Play Box: January Pickup Begins
+
+  Nippersink District Library: 3/68 missing (4%)
+      2026-12-22  Harry Potter Movies 4-5 Marathon
+      2026-12-22  Harry Potter Movies 4-6 Marathon
+      2027-02-13  In Our Own Image: The Story of African American Art
+
+  Highland Park Public Library: 3/23 missing (13%)
+      2027-01-06  Late Opening
+      2027-01-07  Laugh-Out-Loud Misadventures with Jeff Kinney
+      2027-02-03  Late Opening
+
+  Gurnee Park District: 3/69 missing (4%)
+      2026-12-22  Winter Break Open Gym for 3rd & 4th Grades
+      2026-12-22  Winter Break Open Gym for 5th & 6th Grades
+      2026-12-22  Winter Break Open Gym for 7th & 8th Grades
+
+  Cary Area Public Library: 2/93 missing (2%)
+      2026-12-22  Stories & Seasons
+      2026-12-22  Full STEAM Ahead: Winter Solstice Lanterns
+
+  Village of Fox Lake: 2/32 missing (6%)
+      2026-12-22  Open Gym - All Ages
+      2026-12-24  Open Gym - All Ages
+
+  Museum of Contemporary Art Chicago: 2/13 missing (15%)
+      2027-01-05  Free Admission Evening (IL residents)
+      2027-01-12  Free Admission Evening (IL residents)
+
+  Crystal Lake Public Library: 2/85 missing (2%)
+      2026-12-22  The Emperor's New Groove Interactive Drive-In Movie
+      2027-01-06  Committee of the Whole Meeting
+
+  Grayslake Area Chamber of Commerce / Village Center: 2/9 missing (22%)
+      2026-12-29  Plushie Overnight
+      2026-12-30  Noon Year's Eve
+
+  Grayslake Area Public Library District: 1/62 missing (2%)
+      2026-12-26  Blood Drive
+
+  Woodstock Recreation: 1/4 missing (25%)
+      2026-12-28  Holiday Carriage Rides
+
+  Fremont Public Library: 1/95 missing (1%)
+      2026-12-30  STEM in the Stacks: Code Makers & Breakers
+
+  Lake Villa District Library: 1/99 missing (1%)
+      2026-12-22  Taste Test Tuesday: KitKats
+
+  Glencoe Public Library: 1/85 missing (1%)
+      2027-01-01  Winter Reading Club: It's Snowing Stories
+
+  Johnsburg Public Library District: 1/17 missing (6%)
+      2026-12-23  READ TO A DOG ages 5+
+
+  Kenosha Public Library: 1/202 missing (0%)
+      2027-01-07  Virtual Author Talk: Middle School Mayhem and Laugh-Out-Loud
+
+  North Chicago Public Library: 1/13 missing (8%)
+      2026-12-22  Open MakerSpace
+
+  Barrington Area Library: 1/53 missing (2%)
+      2027-01-17  CFC Community Ed: Who's Who
+
+  Highwood Public Library: 1/46 missing (2%)
+      2026-12-22  Bilingual Baby & Toddler Storytime • Tiempo de Lectura Bilin
+
+  Lake Forest Library: 1/81 missing (1%)
+      2027-01-14  Exam Escape
+
+
+LEGACY / OUT-OF-SCOPE — 1 live events in 2026-12-22..2027-03-31 that today's policy would not collect.
+  These are NOT cancellations. They predate the current scope (closures, board meetings,
+  adult-only programming, paid non-homeschool events). Separate cleanup decision.
+
+  Lake County Forest Preserves: 1
+      2027-02-06  Guided Hike Lake County: Grant Woods - Grand Avenue
+
+Nothing was modified. Renames and cancellations look identical from here,
+so deciding what to pull from index.html is a human call.
